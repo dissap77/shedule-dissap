@@ -38,7 +38,7 @@
     }
 
     .app {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       padding: 14px 14px 96px;
     }
@@ -57,37 +57,12 @@
       letter-spacing: -0.02em;
     }
 
-    .week-switch {
-      display: flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .week-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-
-    .week-btn.active {
-      background: #27272a;
-      color: var(--text);
-    }
-
     .icon-btn {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 8px 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -204,7 +179,7 @@
     .days-strip {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 14px;
     }
 
@@ -212,7 +187,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 4px;
+      padding: 7px 3px;
       text-align: center;
       cursor: pointer;
     }
@@ -222,20 +197,31 @@
       background: #1a1112;
     }
 
+    .day-pill.real-today:not(.active) {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
     .day-pill .d-short {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       font-weight: 600;
     }
 
-    .day-pill.active .d-short {
+    .day-pill .d-date {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .day-pill.active .d-short,
+    .day-pill.active .d-date {
       color: #f87171;
     }
 
     .day-pill .d-mark {
       font-size: 10px;
       color: var(--muted-2);
-      margin-top: 4px;
+      margin-top: 2px;
       font-weight: 700;
     }
 
@@ -301,29 +287,6 @@
       font-size: 13px;
       color: var(--muted);
       margin-bottom: 8px;
-    }
-
-    .week-bar-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .week-bar-track {
-      height: 5px;
-      background: #242428;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .week-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: #e4e4e7;
-      border-radius: 99px;
-      transition: width 0.3s ease;
     }
 
     .section-label {
@@ -408,14 +371,19 @@
       color: #f87171;
     }
 
-    .badge-road {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fbbf24;
+    .badge-format {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
     }
 
-    .badge-skip {
-      background: rgba(148, 163, 184, 0.16);
-      color: #cbd5e1;
+    .badge-lab {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+
+    .badge-mc {
+      background: rgba(168, 85, 247, 0.2);
+      color: #d8b4fe;
     }
 
     .check-box {
@@ -488,10 +456,6 @@
   <div class="app">
     <div class="top-bar">
       <div class="brand">Schedule</div>
-      <div class="week-switch">
-        <button class="week-btn active" id="btnW1" onclick="setWeek(1)">Неделя 1</button>
-        <button class="week-btn" id="btnW2" onclick="setWeek(2)">Неделя 2</button>
-      </div>
       <button class="icon-btn" onclick="jumpToToday()">Сегодня</button>
     </div>
 
@@ -505,12 +469,12 @@
     </div>
 
     <div class="day-header">
-      <button class="nav-arrow" onclick="stepDay(-1)">‹</button>
+      <button class="nav-arrow" onclick="stepDate(-1)">‹</button>
       <div class="day-title-wrap">
-        <div class="day-name" id="dayTitle">Вторник</div>
-        <div class="day-sub" id="daySubtitle">Неделя 1 · Колледж и бокс</div>
+        <div class="day-name" id="dayTitle">Вторник, 1 декабря</div>
+        <div class="day-sub" id="daySubtitle">Мытищинская 3-я ул., д. 8 (м. Алексеевская)</div>
       </div>
-      <button class="nav-arrow" onclick="stepDay(1)">›</button>
+      <button class="nav-arrow" onclick="stepDate(1)">›</button>
     </div>
 
     <div class="days-strip" id="daysStrip"></div>
@@ -525,14 +489,7 @@
       </div>
       <div class="progress-meta">
         <div class="progress-main" id="doneCountText">0 из 0</div>
-        <div class="progress-sub">выполнено на просматриваемом дне</div>
-        <div class="week-bar-row">
-          <span>Блоки за неделю</span>
-          <span id="weekCountText">0 / 0</span>
-        </div>
-        <div class="week-bar-track">
-          <div class="week-bar-fill" id="weekBarFill"></div>
-        </div>
+        <div class="progress-sub">выполнено на выбранную дату</div>
       </div>
     </div>
 
@@ -554,8 +511,8 @@
     <div class="task-list" id="dailyHabits"></div>
 
     <div class="footer-note">
-      Текущий статус «СЕЙЧАС» всегда считается по реальному дню недели и текущему времени.<br />
-      Переключение дней стрелками или полоской меняет только просматриваемый день.
+      Метка «СЕЙЧАС» проверяет совпадение календарной даты и текущего времени.<br />
+      Стрелки и полоска дней переключают календарные даты (30 ноя — 27 дек 2026).
     </div>
   </div>
 
@@ -566,187 +523,195 @@
       tg.expand();
     }
 
-    const DAYS = [
-      { idx: 0, name: "Понедельник", short: "Пн" },
-      { idx: 1, name: "Вторник", short: "Вт" },
-      { idx: 2, name: "Среда", short: "Ср" },
-      { idx: 3, name: "Четверг", short: "Чт" },
-      { idx: 4, name: "Пятница", short: "Пт" },
-      { idx: 5, name: "Суббота", short: "Сб" },
-      { idx: 6, name: "Воскресенье", short: "Вс" }
-    ];
+    const DAY_NAMES = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"];
+    const SHORT_NAMES = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+    const MONTH_GENITIVE = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
 
     const COLORS = {
-      sleep: "#a855f7",
-      food: "#9ca3af",
-      road: "#f59e0b",
       study: "#3b82f6",
-      sport: "#ef4444",
+      lab: "#22c55e",
+      mc: "#a855f7",
+      food: "#9ca3af",
       hobby: "#22c55e"
     };
 
     const DAILY_HABITS = [
-      { id: "h_water", title: "Вода и режим без перегруза", meta: "в течение дня", color: COLORS.food, kind: "hobby" },
-      { id: "h_hobby", title: "Полезное хобби (код / чтение / язык)", meta: "25–40 мин", color: COLORS.hobby, kind: "hobby" }
+      { id: "h_water", title: "Вода и режим без перегруза", meta: "в течение дня", color: COLORS.food },
+      { id: "h_hobby", title: "Полезное хобби (код / чтение / язык)", meta: "25–40 мин", color: COLORS.hobby }
     ];
 
-    const SCHEDULE = {
-      1: {
-        0: [
-          { id: "w1_d0_1", title: "Подъём", time: "06:40", start: "06:40", end: "07:00", color: COLORS.sleep, kind: "sleep" },
-          { id: "w1_d0_2", title: "Завтрак", time: "07:00", start: "07:00", end: "07:25", color: COLORS.food, kind: "food" },
-          { id: "w1_d0_3", title: "Дорога в колледж", time: "07:25–08:30", start: "07:25", end: "08:30", color: COLORS.road, kind: "road", badge: "ДОРОГА", badgeType: "road", note: "м. Алексеевская, Мытищинская 3-я, д. 8" },
-          { id: "w1_d0_4", title: "География (Семинар)", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.study, kind: "study" },
-          { id: "w1_d0_5", title: "География (Лекция)", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, kind: "study" },
-          { id: "w1_d0_6", title: "Обед и отдых", time: "12:30–13:30", start: "12:30", end: "13:30", color: COLORS.food, kind: "food" },
-          { id: "w1_d0_7", title: "Полезное хобби / подготовка", time: "13:45–15:00", start: "13:45", end: "15:00", color: COLORS.hobby, kind: "hobby" },
-          { id: "w1_d0_8", title: "Еда перед боксом", time: "15:45–16:15", start: "15:45", end: "16:15", color: COLORS.food, kind: "food" },
-          { id: "w1_d0_9", title: "Дорога на бокс (Химки, Репина 6А)", time: "16:30–17:55", start: "16:30", end: "17:55", color: COLORS.road, kind: "road", badge: "ДОРОГА НА БОКС", badgeType: "road" },
-          { id: "w1_d0_10", title: "Бокс", time: "18:00–19:00", start: "18:00", end: "19:00", color: COLORS.sport, kind: "sport", note: "Репина, 6А, Химки" },
-          { id: "w1_d0_11", title: "Дорога домой и ужин", time: "19:05–20:30", start: "19:05", end: "20:30", color: COLORS.road, kind: "road", badge: "ДОРОГА ДОМОЙ", badgeType: "road" },
-          { id: "w1_d0_12", title: "Отбой", time: "22:45", start: "22:45", end: "23:59", color: COLORS.sleep, kind: "sleep" }
-        ],
-        1: [
-          { id: "w1_d1_1", title: "Подъём", time: "07:30", start: "07:30", end: "08:00", color: COLORS.sleep, kind: "sleep" },
-          { id: "w1_d1_2", title: "Завтрак", time: "08:00–08:30", start: "08:00", end: "08:30", color: COLORS.food, kind: "food" },
-          { id: "w1_d1_3", title: "Дорога в колледж", time: "10:15–11:45", start: "10:15", end: "11:45", color: COLORS.road, kind: "road", badge: "ДОРОГА", badgeType: "road", note: "м. Алексеевская, Мытищинская 3-я, д. 8" },
-          { id: "w1_d1_4", title: "Иностранный язык (1-я пара)", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, kind: "study" },
-          { id: "w1_d1_5", title: "Иностранный язык (2-я пара)", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, kind: "study" },
-          { id: "w1_d1_6", title: "Информатика (3-я пара)", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, kind: "study" },
-          { id: "w1_d1_7", title: "Информатика (4-я пара)", time: "17:10–18:40", start: "17:10", end: "18:40", color: COLORS.study, kind: "study" },
-          { id: "w1_d1_8", title: "Дорога домой (Химки)", time: "18:45–20:00", start: "18:45", end: "20:00", color: COLORS.road, kind: "road", badge: "ДОРОГА ДОМОЙ", badgeType: "road", note: "На бокс к 18:00 не успеваешь" },
-          { id: "w1_d1_9", title: "Ужин и отдых", time: "20:05–21:00", start: "20:05", end: "21:00", color: COLORS.food, kind: "food" },
-          { id: "w1_d1_10", title: "Отбой", time: "22:45", start: "22:45", end: "23:59", color: COLORS.sleep, kind: "sleep" }
-        ],
-        2: [
-          { id: "w1_d2_1", title: "Подъём и завтрак", time: "07:45–08:30", start: "07:45", end: "08:30", color: COLORS.food, kind: "food" },
-          { id: "w1_d2_2", title: "Дорога в колледж", time: "10:15–11:45", start: "10:15", end: "11:45", color: COLORS.road, kind: "road", badge: "ДОРОГА", badgeType: "road" },
-          { id: "w1_d2_3", title: "Биология (Лекция)", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, kind: "study" },
-          { id: "w1_d2_4", title: "История (Семинар)", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, kind: "study" },
-          { id: "w1_d2_5", title: "Биология (Семинар)", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, kind: "study" },
-          { id: "w1_d2_6", title: "История (Лекция)", time: "17:10–18:40", start: "17:10", end: "18:40", color: COLORS.study, kind: "study" },
-          { id: "w1_d2_7", title: "Бокс (18:00–19:00)", time: "18:00–19:00", start: "18:00", end: "19:00", color: COLORS.sport, kind: "sport", badge: "ПРОПУСК ПО ДОРОГЕ", badgeType: "skip" },
-          { id: "w1_d2_8", title: "Дорога домой", time: "18:45–20:00", start: "18:45", end: "20:00", color: COLORS.road, kind: "road", badge: "ДОРОГА ДОМОЙ", badgeType: "road" },
-          { id: "w1_d2_9", title: "Ужин и ранний сон", time: "20:05–22:30", start: "20:05", end: "22:30", color: COLORS.sleep, kind: "sleep" }
-        ],
-        3: [
-          { id: "w1_d3_1", title: "Подъём и завтрак", time: "06:40–07:25", start: "06:40", end: "07:25", color: COLORS.sleep, kind: "sleep" },
-          { id: "w1_d3_2", title: "Дорога в колледж", time: "07:25–08:30", start: "07:25", end: "08:30", color: COLORS.road, kind: "road", badge: "ДОРОГА", badgeType: "road" },
-          { id: "w1_d3_3", title: "Разговоры о важном (Мастер-класс)", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.study, kind: "study" },
-          { id: "w1_d3_4", title: "Обществознание (Семинар)", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, kind: "study" },
-          { id: "w1_d3_5", title: "Информатика (Практикум)", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, kind: "study" },
-          { id: "w1_d3_6", title: "Информатика (Практикум)", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, kind: "study" },
-          { id: "w1_d3_7", title: "Дорога домой и обед", time: "15:25–16:45", start: "15:25", end: "16:45", color: COLORS.road, kind: "road", badge: "ДОРОГА ДОМОЙ", badgeType: "road" },
-          { id: "w1_d3_8", title: "Полезное хобби", time: "17:00–18:30", start: "17:00", end: "18:30", color: COLORS.hobby, kind: "hobby" },
-          { id: "w1_d3_9", title: "Ужин и отбой", time: "19:30–22:45", start: "19:30", end: "22:45", color: COLORS.sleep, kind: "sleep" }
-        ],
-        4: [
-          { id: "w1_d4_1", title: "Подъём и завтрак", time: "07:30–08:30", start: "07:30", end: "08:30", color: COLORS.sleep, kind: "sleep" },
-          { id: "w1_d4_2", title: "Дорога в колледж", time: "08:40–10:05", start: "08:40", end: "10:05", color: COLORS.road, kind: "road", badge: "ДОРОГА", badgeType: "road" },
-          { id: "w1_d4_3", title: "Физическая культура (Семинар)", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, kind: "study" },
-          { id: "w1_d4_4", title: "Дорога домой и обед", time: "11:45–13:30", start: "11:45", end: "13:30", color: COLORS.road, kind: "road", badge: "ДОРОГА ДОМОЙ", badgeType: "road" },
-          { id: "w1_d4_5", title: "Учёба / хобби и перекус перед боксом", time: "14:00–16:15", start: "14:00", end: "16:15", color: COLORS.hobby, kind: "hobby" },
-          { id: "w1_d4_6", title: "Дорога на бокс (Химки, Репина 6А)", time: "16:30–17:55", start: "16:30", end: "17:55", color: COLORS.road, kind: "road", badge: "ДОРОГА НА БОКС", badgeType: "road" },
-          { id: "w1_d4_7", title: "Бокс", time: "18:00–19:00", start: "18:00", end: "19:00", color: COLORS.sport, kind: "sport", note: "Репина, 6А, Химки" },
-          { id: "w1_d4_8", title: "Дорога домой, ужин и отдых", time: "19:05–23:00", start: "19:05", end: "23:00", color: COLORS.food, kind: "food" }
-        ],
-        5: [
-          { id: "w1_d5_1", title: "Свободный подъём и завтрак", time: "08:30–09:30", start: "08:30", end: "09:30", color: COLORS.sleep, kind: "sleep" },
-          { id: "w1_d5_2", title: "Прогулка на свежем воздухе", time: "12:00–14:00", start: "12:00", end: "14:00", color: COLORS.hobby, kind: "hobby" },
-          { id: "w1_d5_3", title: "Обед, хобби и ужин", time: "14:15–23:00", start: "14:15", end: "23:00", color: COLORS.food, kind: "food" }
-        ],
-        6: [
-          { id: "w1_d6_1", title: "Восстановление и завтрак", time: "09:00–10:00", start: "09:00", end: "10:00", color: COLORS.sleep, kind: "sleep" },
-          { id: "w1_d6_2", title: "Прогулка / хобби", time: "13:00–15:30", start: "13:00", end: "15:30", color: COLORS.hobby, kind: "hobby" },
-          { id: "w1_d6_3", title: "Подготовка к новой неделе и отбой", time: "19:30–22:45", start: "19:30", end: "22:45", color: COLORS.sleep, kind: "sleep" }
-        ]
-      },
-      2: {
-        0: [
-          { id: "w2_d0_1", title: "Подъём и завтрак", time: "07:45–08:45", start: "07:45", end: "08:45", color: COLORS.sleep, kind: "sleep" },
-          { id: "w2_d0_2", title: "Дорога в колледж", time: "10:15–11:45", start: "10:15", end: "11:45", color: COLORS.road, kind: "road", badge: "ДОРОГА", badgeType: "road" },
-          { id: "w2_d0_3", title: "Математика (Семинар)", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, kind: "study" },
-          { id: "w2_d0_4", title: "Литература (Семинар)", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, kind: "study" },
-          { id: "w2_d0_5", title: "Литература (Лекция)", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, kind: "study" },
-          { id: "w2_d0_6", title: "Дорога (впритык на бокс / домой)", time: "17:05–18:20", start: "17:05", end: "18:20", color: COLORS.road, kind: "road", badge: "ДОРОГА", badgeType: "road" },
-          { id: "w2_d0_7", title: "Бокс (если успел)", time: "18:00–19:00", start: "18:00", end: "19:00", color: COLORS.sport, kind: "sport" },
-          { id: "w2_d0_8", title: "Ужин и отбой", time: "19:30–22:45", start: "19:30", end: "22:45", color: COLORS.sleep, kind: "sleep" }
-        ],
-        1: [
-          { id: "w2_d1_1", title: "Подъём и завтрак", time: "07:45–08:45", start: "07:45", end: "08:45", color: COLORS.sleep, kind: "sleep" },
-          { id: "w2_d1_2", title: "Дорога в колледж", time: "10:15–11:45", start: "10:15", end: "11:45", color: COLORS.road, kind: "road", badge: "ДОРОГА", badgeType: "road" },
-          { id: "w2_d1_3", title: "Иностранный язык (Семинар)", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, kind: "study" },
-          { id: "w2_d1_4", title: "Иностранный язык (Семинар)", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, kind: "study" },
-          { id: "w2_d1_5", title: "Информатика (Лекция)", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, kind: "study" },
-          { id: "w2_d1_6", title: "Информатика (Лекция)", time: "17:10–18:40", start: "17:10", end: "18:40", color: COLORS.study, kind: "study" },
-          { id: "w2_d1_7", title: "Дорога домой (Химки)", time: "18:45–20:00", start: "18:45", end: "20:00", color: COLORS.road, kind: "road", badge: "ДОРОГА ДОМОЙ", badgeType: "road" },
-          { id: "w2_d1_8", title: "Ужин и отбой", time: "20:05–22:45", start: "20:05", end: "22:45", color: COLORS.sleep, kind: "sleep" }
-        ],
-        2: [
-          { id: "w2_d2_1", title: "Подъём и завтрак", time: "06:40–07:25", start: "06:40", end: "07:25", color: COLORS.sleep, kind: "sleep" },
-          { id: "w2_d2_2", title: "Дорога в колледж", time: "07:25–08:30", start: "07:25", end: "08:30", color: COLORS.road, kind: "road", badge: "ДОРОГА", badgeType: "road" },
-          { id: "w2_d2_3", title: "Техника личной презентации (Лекция)", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.study, kind: "study" },
-          { id: "w2_d2_4", title: "Техника личной презентации (Практикум)", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, kind: "study" },
-          { id: "w2_d2_5", title: "Физика (Семинар)", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, kind: "study" },
-          { id: "w2_d2_6", title: "Физика (Лекция)", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, kind: "study" },
-          { id: "w2_d2_7", title: "Дорога на бокс (Химки, Репина 6А)", time: "15:35–17:55", start: "15:35", end: "17:55", color: COLORS.road, kind: "road", badge: "ДОРОГА НА БОКС", badgeType: "road" },
-          { id: "w2_d2_8", title: "Бокс", time: "18:00–19:00", start: "18:00", end: "19:00", color: COLORS.sport, kind: "sport", note: "Репина, 6А, Химки" },
-          { id: "w2_d2_9", title: "Дорога домой, ужин и отбой", time: "19:05–22:45", start: "19:05", end: "22:45", color: COLORS.food, kind: "food" }
-        ],
-        3: [
-          { id: "w2_d3_1", title: "Подъём и завтрак", time: "07:45–08:45", start: "07:45", end: "08:45", color: COLORS.sleep, kind: "sleep" },
-          { id: "w2_d3_2", title: "Дорога в колледж", time: "08:50–10:05", start: "08:50", end: "10:05", color: COLORS.road, kind: "road", badge: "ДОРОГА", badgeType: "road" },
-          { id: "w2_d3_3", title: "Литература (Семинар)", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, kind: "study" },
-          { id: "w2_d3_4", title: "Литература (Лекция)", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, kind: "study" },
-          { id: "w2_d3_5", title: "Математика (Семинар)", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, kind: "study" },
-          { id: "w2_d3_6", title: "Математика (Лекция)", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, kind: "study" },
-          { id: "w2_d3_7", title: "Дорога домой", time: "17:05–18:20", start: "17:05", end: "18:20", color: COLORS.road, kind: "road", badge: "ДОРОГА ДОМОЙ", badgeType: "road" },
-          { id: "w2_d3_8", title: "Полезное хобби, ужин и отбой", time: "18:30–22:45", start: "18:30", end: "22:45", color: COLORS.hobby, kind: "hobby" }
-        ],
-        4: [
-          { id: "w2_d4_1", title: "Подъём и завтрак", time: "06:40–07:25", start: "06:40", end: "07:25", color: COLORS.sleep, kind: "sleep" },
-          { id: "w2_d4_2", title: "Дорога в колледж", time: "07:25–08:30", start: "07:25", end: "08:30", color: COLORS.road, kind: "road", badge: "ДОРОГА", badgeType: "road" },
-          { id: "w2_d4_3", title: "Русский язык (Лекция)", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.study, kind: "study" },
-          { id: "w2_d4_4", title: "Русский язык (Семинар)", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, kind: "study" },
-          { id: "w2_d4_5", title: "Химия (Семинар)", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, kind: "study" },
-          { id: "w2_d4_6", title: "Химия (Лекция)", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, kind: "study" },
-          { id: "w2_d4_7", title: "Дорога на бокс (Химки, Репина 6А)", time: "15:35–17:55", start: "15:35", end: "17:55", color: COLORS.road, kind: "road", badge: "ДОРОГА НА БОКС", badgeType: "road" },
-          { id: "w2_d4_8", title: "Бокс", time: "18:00–19:00", start: "18:00", end: "19:00", color: COLORS.sport, kind: "sport", note: "Репина, 6А, Химки" },
-          { id: "w2_d4_9", title: "Дорога домой, ужин и отдых", time: "19:05–23:00", start: "19:05", end: "23:00", color: COLORS.food, kind: "food" }
-        ],
-        5: [
-          { id: "w2_d5_1", title: "Свободный подъём и завтрак", time: "08:30–09:30", start: "08:30", end: "09:30", color: COLORS.sleep, kind: "sleep" },
-          { id: "w2_d5_2", title: "Прогулка на свежем воздухе", time: "12:00–14:00", start: "12:00", end: "14:00", color: COLORS.hobby, kind: "hobby" },
-          { id: "w2_d5_3", title: "Обед, хобби и ужин", time: "14:15–23:00", start: "14:15", end: "23:00", color: COLORS.food, kind: "food" }
-        ],
-        6: [
-          { id: "w2_d6_1", title: "Восстановление и завтрак", time: "09:00–10:00", start: "09:00", end: "10:00", color: COLORS.sleep, kind: "sleep" },
-          { id: "w2_d6_2", title: "Прогулка / хобби", time: "13:00–15:30", start: "13:00", end: "15:30", color: COLORS.hobby, kind: "hobby" },
-          { id: "w2_d6_3", title: "Подготовка к новой неделе и отбой", time: "19:30–22:45", start: "19:30", end: "22:45", color: COLORS.sleep, kind: "sleep" }
-        ]
-      }
+    const PLACE = "Мытищинская 3-я ул., д. 8 (м. Алексеевская)";
+
+    // Расписание по датам YYYY-MM-DD (30.11.2026 — 27.12.2026)
+    const DATES_SCHEDULE = {
+      "2026-11-30": [],
+      "2026-12-01": [
+        { id: "2026-12-01_1", title: "Иностранный язык", kind: "Семинар", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-01_2", title: "Иностранный язык", kind: "Семинар", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-01_3", title: "Информатика", kind: "Лекция", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-01_4", title: "Информатика", kind: "Лекция", time: "17:10–18:40", start: "17:10", end: "18:40", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-02": [
+        { id: "2026-12-02_1", title: "Техника личной презентации", kind: "Лекция", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-02_2", title: "Техника личной презентации", kind: "Лабораторный практикум", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.lab, note: PLACE },
+        { id: "2026-12-02_3", title: "Физика", kind: "Семинар", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-02_4", title: "Физика", kind: "Лекция", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-03": [
+        { id: "2026-12-03_1", title: "Литература", kind: "Лекция", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, note: PLACE },
+        { id: "2026-12-03_2", title: "Литература", kind: "Лекция", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-03_3", title: "Математика", kind: "Лекция", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-03_4", title: "Математика", kind: "Семинар", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-04": [
+        { id: "2026-12-04_1", title: "Русский язык", kind: "Лекция", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-04_2", title: "Русский язык", kind: "Семинар", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, note: PLACE },
+        { id: "2026-12-04_3", title: "Химия", kind: "Семинар", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-04_4", title: "Химия", kind: "Лекция", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-05": [],
+      "2026-12-06": [],
+      "2026-12-07": [
+        { id: "2026-12-07_1", title: "География", kind: "Семинар", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-07_2", title: "География", kind: "Лекция", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-08": [
+        { id: "2026-12-08_1", title: "Физическая культура", kind: "Семинар", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-08_2", title: "Математика", kind: "Лекция", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-08_3", title: "Математика", kind: "Лекция", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-08_4", title: "Обществознание", kind: "Лекция", time: "17:10–18:40", start: "17:10", end: "18:40", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-09": [
+        { id: "2026-12-09_1", title: "Биология", kind: "Лекция", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-09_2", title: "История", kind: "Семинар", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-09_3", title: "Биология", kind: "Семинар", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-09_4", title: "История", kind: "Лекция", time: "17:10–18:40", start: "17:10", end: "18:40", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-10": [
+        { id: "2026-12-10_1", title: "Разговоры о важном (ПРО-Развитие: компетенции будущего)", kind: "Мастер класс", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.mc, note: PLACE },
+        { id: "2026-12-10_2", title: "Обществознание", kind: "Семинар", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, note: PLACE },
+        { id: "2026-12-10_3", title: "Информатика", kind: "Лабораторный практикум", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.lab, note: PLACE },
+        { id: "2026-12-10_4", title: "Информатика", kind: "Лабораторный практикум", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.lab, note: PLACE }
+      ],
+      "2026-12-11": [
+        { id: "2026-12-11_1", title: "Физическая культура", kind: "Семинар", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-12": [],
+      "2026-12-13": [],
+      "2026-12-14": [
+        { id: "2026-12-14_1", title: "Математика", kind: "Семинар", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-14_2", title: "Литература", kind: "Семинар", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-14_3", title: "Литература", kind: "Лекция", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-15": [
+        { id: "2026-12-15_1", title: "Иностранный язык", kind: "Семинар", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-15_2", title: "Иностранный язык", kind: "Семинар", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-15_3", title: "Информатика", kind: "Лекция", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-15_4", title: "Информатика", kind: "Лекция", time: "17:10–18:40", start: "17:10", end: "18:40", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-16": [
+        { id: "2026-12-16_1", title: "Техника личной презентации", kind: "Лекция", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-16_2", title: "Техника личной презентации", kind: "Лабораторный практикум", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.lab, note: PLACE },
+        { id: "2026-12-16_3", title: "Физика", kind: "Семинар", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-16_4", title: "Физика", kind: "Лекция", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-17": [
+        { id: "2026-12-17_1", title: "Литература", kind: "Семинар", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, note: PLACE },
+        { id: "2026-12-17_2", title: "Литература", kind: "Лекция", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-17_3", title: "Математика", kind: "Семинар", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-17_4", title: "Математика", kind: "Лекция", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-18": [
+        { id: "2026-12-18_1", title: "Русский язык", kind: "Лекция", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-18_2", title: "Русский язык", kind: "Семинар", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, note: PLACE },
+        { id: "2026-12-18_3", title: "Химия", kind: "Семинар", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-18_4", title: "Химия", kind: "Лекция", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-19": [],
+      "2026-12-20": [],
+      "2026-12-21": [
+        { id: "2026-12-21_1", title: "География", kind: "Семинар", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-21_2", title: "География", kind: "Лекция", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-22": [
+        { id: "2026-12-22_1", title: "Литература", kind: "Семинар", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, note: PLACE },
+        { id: "2026-12-22_2", title: "Литература", kind: "Лекция", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-23": [
+        { id: "2026-12-23_1", title: "Биология", kind: "Лекция", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-23_2", title: "История", kind: "Семинар", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.study, note: PLACE },
+        { id: "2026-12-23_3", title: "Биология", kind: "Семинар", time: "15:30–17:00", start: "15:30", end: "17:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-23_4", title: "История", kind: "Лекция", time: "17:10–18:40", start: "17:10", end: "18:40", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-24": [
+        { id: "2026-12-24_1", title: "Разговоры о важном (ПРО-Развитие: компетенции будущего)", kind: "Мастер класс", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.mc, note: PLACE },
+        { id: "2026-12-24_2", title: "Обществознание", kind: "Семинар", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, note: PLACE },
+        { id: "2026-12-24_3", title: "Информатика", kind: "Лабораторный практикум", time: "11:50–13:20", start: "11:50", end: "13:20", color: COLORS.lab, note: PLACE },
+        { id: "2026-12-24_4", title: "Информатика", kind: "Лабораторный практикум", time: "13:50–15:20", start: "13:50", end: "15:20", color: COLORS.lab, note: PLACE }
+      ],
+      "2026-12-25": [
+        { id: "2026-12-25_1", title: "Физическая культура", kind: "Семинар", time: "08:30–10:00", start: "08:30", end: "10:00", color: COLORS.study, note: PLACE },
+        { id: "2026-12-25_2", title: "Математика", kind: "Семинар", time: "10:10–11:40", start: "10:10", end: "11:40", color: COLORS.study, note: PLACE }
+      ],
+      "2026-12-26": [],
+      "2026-12-27": []
     };
 
-    const STORAGE_KEY = "college_boxing_schedule_v5";
+    const STORAGE_KEY = "college_schedule_dec2026_full_v1";
 
-    function realTodayIdx() {
-      const jsDay = new Date().getDay();
+    function formatISO(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseISO(isoStr) {
+      const [y, m, d] = isoStr.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(isoStr, delta) {
+      const dt = parseISO(isoStr);
+      dt.setDate(dt.getDate() + delta);
+      return formatISO(dt);
+    }
+
+    function getMonBasedIdx(dateObj) {
+      const jsDay = dateObj.getDay();
       return jsDay === 0 ? 6 : jsDay - 1;
     }
 
+    function getWeekDates(isoStr) {
+      const dt = parseISO(isoStr);
+      const monIdx = getMonBasedIdx(dt);
+      const monday = new Date(dt);
+      monday.setDate(dt.getDate() - monIdx);
+      const arr = [];
+      for (let i = 0; i < 7; i++) {
+        const cur = new Date(monday);
+        cur.setDate(monday.getDate() + i);
+        arr.push(formatISO(cur));
+      }
+      return arr;
+    }
+
+    function todayISO() {
+      return formatISO(new Date());
+    }
+
     let state = {
-      currentWeek: 1,
-      viewedDay: realTodayIdx(),
+      viewedDate: DATES_SCHEDULE[todayISO()] ? todayISO() : "2026-12-01",
       checked: {},
       customTasks: {}
     };
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("college_schedule_dec2026_part1_v1");
         if (raw) {
           const parsed = JSON.parse(raw);
-          state.checked = parsed.checked || {};
+          state.checked = {};
           state.customTasks = parsed.customTasks || {};
         }
       } catch (e) {}
@@ -756,13 +721,15 @@
           if (!err && val) {
             try {
               const parsed = JSON.parse(val);
-              state.checked = { ...state.checked, ...(parsed.checked || {}) };
+              state.checked = {};
               state.customTasks = { ...state.customTasks, ...(parsed.customTasks || {}) };
+              saveState();
               renderAll();
             } catch (e) {}
           }
         });
       }
+      saveState();
     }
 
     function saveState() {
@@ -793,53 +760,39 @@
       return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
     }
 
-    function isTaskHappeningNow(task, dayIdx) {
-      if (dayIdx !== realTodayIdx()) return false;
+    function isTaskHappeningNow(task, isoDate) {
+      if (isoDate !== todayISO()) return false;
       const cur = nowMinutes();
       return cur >= toMin(task.start) && cur <= toMin(task.end);
     }
 
-    function getDayTasks(week, dayIdx) {
-      const base = SCHEDULE[week][dayIdx] || [];
-      const customKey = `w${week}_d${dayIdx}`;
-      const extra = (state.customTasks[customKey] || []).map(item => ({
+    function getDayTasks(isoDate) {
+      const base = DATES_SCHEDULE[isoDate] || [];
+      const extra = (state.customTasks[isoDate] || []).map(item => ({
         id: item.id,
         title: item.title,
+        kind: "Задача",
         time: "Своя задача",
         start: "00:00",
         end: "00:00",
         color: COLORS.hobby,
-        kind: "hobby",
         isCustom: true
       }));
       return [...base, ...extra];
     }
 
-    function setWeek(w) {
-      state.currentWeek = w;
+    function stepDate(delta) {
+      state.viewedDate = addDays(state.viewedDate, delta);
       renderAll();
     }
 
-    function stepDay(delta) {
-      let next = state.viewedDay + delta;
-      if (next < 0) {
-        next = 6;
-        state.currentWeek = state.currentWeek === 1 ? 2 : 1;
-      } else if (next > 6) {
-        next = 0;
-        state.currentWeek = state.currentWeek === 1 ? 2 : 1;
-      }
-      state.viewedDay = next;
-      renderAll();
-    }
-
-    function selectDay(idx) {
-      state.viewedDay = idx;
+    function selectDate(isoDate) {
+      state.viewedDate = isoDate;
       renderAll();
     }
 
     function jumpToToday() {
-      state.viewedDay = realTodayIdx();
+      state.viewedDate = todayISO();
       renderAll();
     }
 
@@ -853,10 +806,9 @@
       const input = document.getElementById("customTaskInput");
       const text = input.value.trim();
       if (!text) return;
-      const key = `w${state.currentWeek}_d${state.viewedDay}`;
-      if (!state.customTasks[key]) state.customTasks[key] = [];
-      state.customTasks[key].push({
-        id: "c_" + Date.now(),
+      if (!state.customTasks[state.viewedDate]) state.customTasks[state.viewedDate] = [];
+      state.customTasks[state.viewedDate].push({
+        id: "c_" + state.viewedDate + "_" + Date.now(),
         title: text
       });
       input.value = "";
@@ -865,15 +817,22 @@
     }
 
     function deleteCustomTask(id) {
-      const key = `w${state.currentWeek}_d${state.viewedDay}`;
-      state.customTasks[key] = (state.customTasks[key] || []).filter(t => t.id !== id);
+      state.customTasks[state.viewedDate] = (state.customTasks[state.viewedDate] || []).filter(t => t.id !== id);
       saveState();
       renderAll();
     }
 
+    function getKindBadgeClass(kind) {
+      if (kind === "Лабораторный практикум") return "badge-lab";
+      if (kind === "Мастер класс") return "badge-mc";
+      return "badge-format";
+    }
+
     function updateLiveBanner() {
-      const actualDayIdx = realTodayIdx();
-      const actualTasks = getDayTasks(state.currentWeek, actualDayIdx);
+      const realIso = todayISO();
+      const realDt = parseISO(realIso);
+      const shortDay = SHORT_NAMES[getMonBasedIdx(realDt)];
+      const actualTasks = getDayTasks(realIso);
       const cur = nowMinutes();
       const activeTask = actualTasks.find(t => cur >= toMin(t.start) && cur <= toMin(t.end));
       const upcoming = actualTasks.find(t => toMin(t.start) > cur);
@@ -886,91 +845,107 @@
 
       if (activeTask) {
         banner.classList.remove("calm");
-        if (activeTask.kind === "study") label.textContent = `СЕЙЧАС ИДЁТ ПАРА · ${DAYS[actualDayIdx].short}`;
-        else if (activeTask.kind === "road") label.textContent = `СЕЙЧАС В ДОРОГЕ · ${DAYS[actualDayIdx].short}`;
-        else if (activeTask.kind === "sport") label.textContent = `СЕЙЧАС ТРЕНИРОВКА · ${DAYS[actualDayIdx].short}`;
-        else label.textContent = `АКТУАЛЬНЫЙ БЛОК · ${DAYS[actualDayIdx].short}`;
-
+        label.textContent = `СЕЙЧАС ИДЁТ ПАРА · ${shortDay}, ${realDt.getDate()} ${MONTH_GENITIVE[realDt.getMonth()]}`;
         title.textContent = `${activeTask.title} (${activeTask.time})`;
-        sub.textContent = activeTask.note || (upcoming ? `Далее: ${upcoming.title} (${upcoming.time})` : "Следующих блоков нет");
+        sub.textContent = upcoming ? `Далее: ${upcoming.title} (${upcoming.time})` : (activeTask.note || "");
       } else {
         banner.classList.add("calm");
-        label.textContent = `СЛЕДУЮЩИЙ ПУНКТ · ${DAYS[actualDayIdx].short}`;
+        label.textContent = `СЕГОДНЯ · ${shortDay}, ${realDt.getDate()} ${MONTH_GENITIVE[realDt.getMonth()]}`;
         if (upcoming) {
-          title.textContent = `${upcoming.title} · ${upcoming.time}`;
-          sub.textContent = upcoming.note || `Сегодня: ${DAYS[actualDayIdx].name}, Неделя ${state.currentWeek}`;
+          title.textContent = `Далее: ${upcoming.title} · ${upcoming.time}`;
+          sub.textContent = `${upcoming.kind} · ${upcoming.note || PLACE}`;
+        } else if (actualTasks.length > 0) {
+          title.textContent = "Пары на сегодня по расписанию завершены";
+          sub.textContent = "Свободное время, отдых или подготовка к следующему дню";
         } else {
-          title.textContent = "Блоки по расписанию на сегодня завершены";
-          sub.textContent = "Отдых, восстановление или подготовка к следующему дню";
+          title.textContent = "Пар по расписанию на эту дату нет";
+          sub.textContent = "Выходной или день без занятий в колледже";
         }
       }
     }
 
     function renderAll() {
-      document.getElementById("btnW1").classList.toggle("active", state.currentWeek === 1);
-      document.getElementById("btnW2").classList.toggle("active", state.currentWeek === 2);
+      const viewedDt = parseISO(state.viewedDate);
+      const dayIdx = getMonBasedIdx(viewedDt);
+      const isToday = state.viewedDate === todayISO();
 
-      const dayObj = DAYS[state.viewedDay];
-      const isViewingToday = state.viewedDay === realTodayIdx();
-      document.getElementById("dayTitle").textContent = dayObj.name;
+      document.getElementById("dayTitle").textContent =
+        `${DAY_NAMES[dayIdx]}, ${viewedDt.getDate()} ${MONTH_GENITIVE[viewedDt.getMonth()]}`;
       document.getElementById("daySubtitle").textContent =
-        `Неделя ${state.currentWeek} · Мытищинская 3-я, д. 8 / Химки` + (isViewingToday ? " · Сегодня" : "");
+        (isToday ? "Сегодня · " : "") + PLACE;
 
       const strip = document.getElementById("daysStrip");
       strip.innerHTML = "";
-      DAYS.forEach(d => {
-        const dTasks = getDayTasks(state.currentWeek, d.idx);
+      const weekDates = getWeekDates(state.viewedDate);
+      weekDates.forEach((iso, idx) => {
+        const dt = parseISO(iso);
+        const dTasks = getDayTasks(iso);
         const doneC = dTasks.filter(t => !!state.checked[t.id]).length;
         const pill = document.createElement("div");
-        pill.className = "day-pill" + (d.idx === state.viewedDay ? " active" : "");
-        pill.onclick = () => selectDay(d.idx);
+        const isActive = iso === state.viewedDate;
+        const isRealToday = iso === todayISO();
+        pill.className = "day-pill" + (isActive ? " active" : "") + (isRealToday ? " real-today" : "");
+        pill.onclick = () => selectDate(iso);
         pill.innerHTML = `
-          <div class="d-short">${d.short}</div>
-          <div class="d-mark">${doneC}/${dTasks.length}</div>
+          <div class="d-short">${SHORT_NAMES[idx]}</div>
+          <div class="d-date">${dt.getDate()}</div>
+          <div class="d-mark">${dTasks.length ? `${doneC}/${dTasks.length}` : "—"}</div>
         `;
         strip.appendChild(pill);
       });
 
-      const tasks = getDayTasks(state.currentWeek, state.viewedDay);
+      const tasks = getDayTasks(state.viewedDate);
       const listEl = document.getElementById("dayTasks");
       listEl.innerHTML = "";
 
       let doneToday = 0;
-      tasks.forEach(task => {
-        const isDone = !!state.checked[task.id];
-        if (isDone) doneToday++;
-        const now = isTaskHappeningNow(task, state.viewedDay);
+      if (!tasks.length) {
+        const emptyCard = document.createElement("div");
+        emptyCard.className = "task-card";
+        emptyCard.innerHTML = `
+          <div class="task-body">
+            <div class="task-title">Пар на этот день нет</div>
+            <div class="task-meta"><span>Можно добавить свою задачу ниже</span></div>
+          </div>
+        `;
+        listEl.appendChild(emptyCard);
+      } else {
+        tasks.forEach(task => {
+          const isDone = !!state.checked[task.id];
+          if (isDone) doneToday++;
+          const now = isTaskHappeningNow(task, state.viewedDate);
 
-        const card = document.createElement("div");
-        card.className = "task-card" + (now ? " now" : "") + (isDone ? " done" : "");
+          const card = document.createElement("div");
+          card.className = "task-card" + (now ? " now" : "") + (isDone ? " done" : "");
 
-        const badgeHtml = now
-          ? `<span class="badge badge-now">СЕЙЧАС</span>`
-          : task.badge
-            ? `<span class="badge ${task.badgeType === "skip" ? "badge-skip" : "badge-road"}">${task.badge}</span>`
+          const nowBadge = now ? `<span class="badge badge-now">СЕЙЧАС</span>` : "";
+          const kindBadge = task.kind && !task.isCustom
+            ? `<span class="badge ${getKindBadgeClass(task.kind)}">${task.kind}</span>`
             : "";
 
-        card.innerHTML = `
-          <span class="status-dot" style="background:${task.color}"></span>
-          <div class="task-body">
-            <div class="task-title">${task.title}</div>
-            <div class="task-meta">
-              <span>${task.time}</span>
-              ${badgeHtml}
-              ${task.note ? `<span>· ${task.note}</span>` : ""}
+          card.innerHTML = `
+            <span class="status-dot" style="background:${task.color}"></span>
+            <div class="task-body">
+              <div class="task-title">${task.title}</div>
+              <div class="task-meta">
+                <span>${task.time}</span>
+                ${nowBadge}
+                ${kindBadge}
+                ${task.note ? `<span>· ${task.note}</span>` : ""}
+              </div>
             </div>
-          </div>
-          ${task.isCustom ? `<button class="del-btn" onclick="deleteCustomTask('${task.id}')" title="Удалить">✕</button>` : ""}
-          <button class="check-box" onclick="toggleCheck('${task.id}')">${isDone ? "✓" : ""}</button>
-        `;
-        listEl.appendChild(card);
-      });
+            ${task.isCustom ? `<button class="del-btn" onclick="deleteCustomTask('${task.id}')" title="Удалить">✕</button>` : ""}
+            <button class="check-box" onclick="toggleCheck('${task.id}')">${isDone ? "✓" : ""}</button>
+          `;
+          listEl.appendChild(card);
+        });
+      }
 
       const habitsEl = document.getElementById("dailyHabits");
       habitsEl.innerHTML = "";
       let habitsDone = 0;
       DAILY_HABITS.forEach(h => {
-        const hKey = `w${state.currentWeek}_d${state.viewedDay}_${h.id}`;
+        const hKey = `${state.viewedDate}_${h.id}`;
         const isDone = !!state.checked[hKey];
         if (isDone) habitsDone++;
         const card = document.createElement("div");
@@ -998,19 +973,6 @@
       document.getElementById("ringPct").textContent = pct + "%";
       document.getElementById("doneCountText").textContent = `${totalDoneDay} из ${totalDay}`;
       document.getElementById("dayHint").textContent = `${totalDoneDay}/${totalDay} отмечено`;
-
-      let weekTotal = 0;
-      let weekDone = 0;
-      for (let d = 0; d < 7; d++) {
-        const dt = getDayTasks(state.currentWeek, d);
-        weekTotal += dt.length + DAILY_HABITS.length;
-        weekDone += dt.filter(t => !!state.checked[t.id]).length;
-        DAILY_HABITS.forEach(h => {
-          if (state.checked[`w${state.currentWeek}_d${d}_${h.id}`]) weekDone++;
-        });
-      }
-      document.getElementById("weekCountText").textContent = `${weekDone} / ${weekTotal}`;
-      document.getElementById("weekBarFill").style.width = (weekTotal ? (weekDone / weekTotal) * 100 : 0) + "%";
 
       updateLiveBanner();
     }
